@@ -217,7 +217,7 @@ deletes the track on position *'num'* in the queue
 * ### Lines
   Moves telescopes along a line of given points
   * linepoints <br>
-    list: a list which contains lists with azel points off the target. (format: [[az1, el1], [az2, el2], ...])
+    list: a list which contains lists with azel points off the target. <br>(format: [[az1, el1], [az2, el2], ...])
 
 * ### Examples <br>
   <pre>
