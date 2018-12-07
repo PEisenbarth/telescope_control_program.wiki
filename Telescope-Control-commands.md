@@ -63,19 +63,25 @@ If there's a fault in the control program you can clear it by calling this funct
 Moves the telescopes to a given position and stays there. Therefore are different parameters possible:
 
 * #### Coordinates Body<br>
-az: string, format 'coord.system, coord1, coord2'
-       * sfdasdf
+  az: string, format 'coord.system, coord1, coord2'
+  * Body types <br>
+    'azel', 'radec', 'gal'
+  * Example <br>
+    `move('gal, 110:30:00, 0')`
+
 
 * #### Azimuth, Elevation <br>
-az, el: float
+  az, el: float <br>
+  * Example <br>
+    `move(350.5, 45.0)`
 
 * #### Right Ascension, Elevation <br>
-az: string with format 'HH:MM:SS'<br>
-el: string with format 'deg:min:sec' or float (decimal degrees)
+  az: string with format 'HH:MM:SS'<br>
+  el: string with format 'deg:min:sec' or float (decimal degrees)
 
 * #### Target <br>
-az: string (name of the target)<br>
-el: None
+  az: string (name of the target)<br>
+  el: None
 
 ### Tracking
 
