@@ -77,7 +77,8 @@ Moves the telescopes to a given position and stays there. Therefore are differen
 
 * #### Right Ascension, Elevation <br>
   az: string with format 'HH:MM:SS'<br>
-  el: string with format 'deg:min:sec' or float (decimal degrees)
+  el: string with format 'deg:min:sec' or float (decimal degrees)<br><br>
+  `move('10:36:20', '40:10:00')`
 
 * #### Target <br>
   az: string (name of the target)<br>
