@@ -1,0 +1,1 @@
+For setting up the telescope control program you need to modify 
