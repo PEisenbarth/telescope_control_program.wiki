@@ -98,6 +98,8 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
 
 # Tracking
 
+Main function to do observations. Starts a new track for a given time. If there is already an observation running, the track gets put into a queue. When all observations are done, the telescopes move back into home position.
+
     track(target, duration=2, GoOff=None, startTime=None, mode=None)
 
 * #### target
@@ -130,9 +132,39 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
 * args, kwargs
   parameters for the corresponding [observation mode](#observation-modes)
 
+#
+
+    current_track()
+
+returns the current track and its parameters, if available
+
+#
+
+    pending_tracks()
+
+returns the queued tracks and its parameters, if available
+
+#
+
+    stop_track()
+
+stops the current track and waits until `continue_track()` gets called. Then the next track gets started
+
+#
+
+    stop_all_tracks()
+
+stops current track, deletes all tracks in the queue and moves telescopes back to home position
+
+#
+
+    delete_track(num)
+
+deletes the track on position *'num'* in the queue
+
 ## Observation Modes
 * ### Raster
-  Moves telescopes 
+  Moves telescopes through a raster
   * rasterLines <br>
     int: number if lines
   * firstAz <br>
@@ -141,8 +173,11 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
        <pre>&nbsp;True:   1 2 3       False   1 6 7
              6 5 4               2 5 8
              7 8 9               3 4 9</pre>
+  * observationDuration <br>
+    duration of the raster (should be the same as the duration of the track)
 
 * ### Lissajous
+  moves telescopes along a lissajous curve
   * omegaAz = 3, omegaEl = 2: <br> 
     int or float: circuit frequency of azimuth/elevation
 
@@ -150,6 +185,7 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
     Phase shift in azimuth
 
 * ### Pong
+  Moves telescopes along a pong figure
   * startAz = 0, startEl = 0:<br>
   float: The start position in azimuth/elevation off the target
   
@@ -160,3 +196,13 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
     float: The velocity of the track. Azimuth and elevation velocity is the cosine and sine of this value.
 
 * ### Lines
+  Moves telescopes along a line of given points
+  * linepoints <br>
+    list: a list which contains lists with azel points off the target. (format: [[az1, el1], [az2, el2], ...])
+
+* ### Examples <br>
+  <pre>
+  mode = mapping('Pong', 15, 15)
+  mode = mapping('Lissajous', 20, 20, omegaAz = 4, omegaEl = 3)
+  mode = mapping('Lines', linepoints=[[0, 0],[-5, 10], [0, 20], [5, 10], [0, 0]])
+  </pre>
