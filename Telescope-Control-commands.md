@@ -4,23 +4,25 @@ This page displays the main commands for using the telescopes with the terminal
 * [General](#general)
 * [Moving ](#moving)
 * [Tracking](#tracking)
+* [Observation Modes](#observation-modes)
 
-***
+---
 # General
 
 <pre>
-show_telescopes()
+>>> show_telescopes()
     
->>> [&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
-     &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
+[&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
+ &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
 
 </pre>
-Shows all available telescopes.
+Returns all available telescopes.
 <br><br>
 ##
 <pre>
-choose_telescopes(telescopes)
->>> <em>telescopename</em> is now active
+>>> choose_telescopes(telescopes)
+
+<em>telescopename</em> is now active
     ...
 </pre>
 
@@ -29,16 +31,24 @@ By passing no parameter, all telescopes get chosen.
 <br><br>
 #
 <pre>
-active_telescopes()
+>>> active_telescopes()
     
->>> [&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
-     &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
+[&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
+ &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
 </pre>
 
-Shows all chosen telescopes.
+Returns all chosen telescopes.
 <br><br>
 #
 
+    >>> position()
+    
+    [[Timestamp(1544190552.899899), 18.000800000000027, 90.1244062419911],
+    [Timestamp(1544190552.899947), 18.000099999999975, 90.11435580228853]]
+
+Returns the current position of all telescopes
+
+#
     halt_telescopes()
 
 Halts the current movement of the telesocpes.
@@ -57,7 +67,7 @@ If there's a fault in the control program you can clear it by calling this funct
 <br><br>
 
 
-***
+---
 # Moving
 
     move(az,el)
@@ -95,6 +105,8 @@ Moves telescopes to home position (azimuth:18˚, elevation:90˚)
     safety()
 
 Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
+
+---
 
 # Tracking
 
@@ -162,6 +174,8 @@ stops current track, deletes all tracks in the queue and moves telescopes back t
 
 deletes the track on position *'num'* in the queue
 
+---
+
 ## Observation Modes
 * ### Raster
   Moves telescopes through a raster
@@ -206,3 +220,16 @@ deletes the track on position *'num'* in the queue
   mode = mapping('Lissajous', 20, 20, omegaAz = 4, omegaEl = 3)
   mode = mapping('Lines', linepoints=[[0, 0],[-5, 10], [0, 20], [5, 10], [0, 0]])
   </pre>
+
+---
+
+# Data Acquisition
+
+     start_daq(name)
+
+Saves the position of the telescopes to a hdf file every second to the group called *'name'*. If no name is passed, the name of the group will be 'positions_HH:MM:SS'.
+
+    stop_daq()
+
+stops the current data acquisition
+
