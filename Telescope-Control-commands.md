@@ -17,7 +17,7 @@ This page displays the main commands for using the telescopes with the terminal
 
 </pre>
 Returns all available telescopes.
-<br><br>
+
 ##
 <pre>
 >>> choose_telescopes(telescopes)
@@ -28,7 +28,7 @@ Returns all available telescopes.
 
 Choose the telescopes you want to use by passing a string (name of telescope) or a list (list of telescope names).
 By passing no parameter, all telescopes get chosen.
-<br><br>
+
 #
 <pre>
 >>> active_telescopes()
@@ -38,7 +38,7 @@ By passing no parameter, all telescopes get chosen.
 </pre>
 
 Returns all chosen telescopes.
-<br><br>
+
 #
 
     >>> position()
@@ -52,22 +52,27 @@ Returns the current position of all telescopes
     halt_telescopes()
 
 Halts the current movement of the telesocpes.
-<br><br>
+
 #
 
     clear_halt()
 
 Clears the telescope halt
-<br><br>
+
 #
 
     clear_fault(rollover)
 
 If there's a fault in the control program you can clear it by calling this function and passing a list of the rollover counter for each telescopes.
-<br><br>
 
+
+
+    window()
+
+Shows a gui with the telescopes' position and the PLC status
 
 ---
+
 # Moving
 
     move(az,el)
@@ -231,5 +236,5 @@ Saves the position of the telescopes to a hdf file every second to the group cal
 
     stop_daq()
 
-stops the current data acquisition
+stops the current data acquisition.
 
