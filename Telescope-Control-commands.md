@@ -64,23 +64,23 @@ If there's a fault in the control program you can clear it by calling this funct
 
 Moves the telescopes to a given position and stays there. Therefore are different parameters possible:
 
-* #### Ephem Body<br>
+* #### Ephem Body
   az: string, format 'coord.system, coord1, coord2' which gets converted to an object off class 'ephem.Body'
   * Body types <br>
     'azel', 'radec', 'gal'<br><br>
   **e.g.** `move('gal, 110:30:00, 0')`
 
 
-* #### Azimuth, Elevation <br>
+* #### Azimuth, Elevation
   az, el: float <br><br>
   **e.g.** `move(350.5, 45.0)`
 
-* #### Right Ascension, Elevation <br>
+* #### Right Ascension, Elevation
   az: string with format 'HH:MM:SS'<br>
   el: string with format 'deg:min:sec' or float (decimal degrees)<br><br>
   **e.g.** `move('10:36:20', '40:10:00')`
 
-* #### Target <br>
+* #### Target
   az: string (name of the target)<br>
   el: None<br><br>
   **e.g.** `move('Sun')`
@@ -98,4 +98,36 @@ Moves telescopes into safety position (Elevation 90˚ at their current azimuth)
 
 # Tracking
 
+    track(target, duration=2, GoOff=None, startTime=None, mode=None)
 
+* #### target
+  * str: targetname
+  * str: [Ephem Body](#ephem-body)
+
+* #### duration
+  Duration of the observation in minutes
+
+* #### GoOff
+  list: [az_arm_length, el_arm_length]<br>
+  Do a cross over the target. 
+
+* #### startTime
+  str: Time at which the telescopes start the observation (format: 'HH:MM:SS' or 'YYYY_MM_DD HH:MM:SS')
+
+* #### mode
+  object of class '*ObservationMode*'
+
+#
+
+    mode = mapping(mode, az_frame, el_frame, *args, **kwargs)
+
+* #### mode
+  Name of the [observation mode](#observation-modes)
+
+* #### az_frame, el_frame
+  size of the frame in degrees
+
+* args, kwargs
+  parameters for the corresponding [observation mode](#observation-modes)
+
+### Observation Modes
