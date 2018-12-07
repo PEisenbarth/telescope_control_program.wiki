@@ -1,0 +1,1 @@
+This page displays the main commands for using the telescopes with the terminal
