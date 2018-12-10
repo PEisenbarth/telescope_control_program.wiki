@@ -10,7 +10,7 @@ This page displays the main commands for using the telescopes with the terminal
 # General
 
 <pre>
->>> show_telescopes()
+In [1]: show_telescopes()
     
 [&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
  &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
@@ -20,7 +20,7 @@ Returns all available telescopes.
 
 ##
 <pre>
->>> choose_telescopes(telescopes)
+In [1]: choose_telescopes(telescopes)
 
 <em>telescopename</em> is now active
     ...
@@ -31,7 +31,7 @@ By passing no parameter, all telescopes get chosen.
 
 #
 <pre>
->>> active_telescopes()
+In [1]: active_telescopes()
     
 [&lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb2f7d0>,
  &lt;katpoint.Antenna '<em>telescopename</em>' diam=0.0m at 0x7f465cb400d0>, ...]
@@ -41,7 +41,7 @@ Returns all chosen telescopes.
 
 #
 
-    >>> position()
+    In [1]: position()
     
     [[Timestamp(1544190552.899899), 18.000800000000027, 90.1244062419911],
     [Timestamp(1544190552.899947), 18.000099999999975, 90.11435580228853]]
