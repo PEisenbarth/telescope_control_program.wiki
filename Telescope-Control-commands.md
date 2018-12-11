@@ -5,6 +5,8 @@ This page displays the main commands for using the telescopes with the terminal
 * [Moving ](#moving)
 * [Tracking](#tracking)
 * [Observation Modes](#observation-modes)
+* [Data Acquisition](#data-acquisition)
+* [Quit](#quit)
 
 ---
 # General
@@ -237,4 +239,15 @@ Saves the position of the telescopes to a hdf file every second to the group cal
     stop_daq()
 
 stops the current data acquisition.
+
+---
+
+# Quit
+
+It is recommended to quit the control program by using one of the following commands:
+* `quit_tel()`
+* `quit()`
+* `exit()`
+
+They all do the same: Move telescopes into home position, close the modbus connection and exit the python/ipython client
 
