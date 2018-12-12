@@ -1,4 +1,4 @@
-The web interface is based on django. To run it on your local network you can use the development server by executing the following terminal command in the directory of the project
+The web interface is based on django. To run it on your local network you can use the development server by executing the following terminal command in the projects' directory
 
     $ python manage.py runserver 0.0.0.0:8000
 
