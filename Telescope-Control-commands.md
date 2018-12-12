@@ -148,7 +148,7 @@ Main function to do observations. Starts a new track for a given time. If there 
 * #### az_frame, el_frame
   size of the frame in degrees
 
-* args, kwargs
+* #### kwargs
   parameters for the corresponding [observation mode](#observation-modes)
 
 #
@@ -234,7 +234,10 @@ deletes the track on position *'num'* in the queue
 
      start_daq(name)
 
-Saves the position of the telescopes to a hdf file every second to the group called *'name'*. If no name is passed, the name of the group will be 'positions_HH:MM:SS'.
+Saves the position of the telescopes to a hdf file periodically to the group called *'name'*. If no name is passed, the name of the group will be 'HH:MM:SS_positions'. The time is the start time.
+
+There will be one hdf file for each day with the name 'positions_YYYY_MM_DD.h5'. 
+
 
     stop_daq()
 
